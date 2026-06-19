@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplication Table Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: #0f172a;
+            background-image:
+                radial-gradient(circle at top left, #06b6d4 0%, transparent 30%),
+                radial-gradient(circle at bottom right, #8b5cf6 0%, transparent 30%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 24px;
+            padding: 35px;
+            box-shadow:
+                0 0 30px rgba(6, 182, 212, .15),
+                0 0 60px rgba(139, 92, 246, .12);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #ffffff;
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #94a3b8;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 14px;
+            background: #1e293b;
+            color: white;
+            font-size: 17px;
+            outline: none;
+        }
+
+        input::placeholder {
+            color: #94a3b8;
+        }
+
+        button {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(6, 182, 212, .4);
+        }
+
+        .result {
+            margin-top: 25px;
+            display: grid;
+            gap: 12px;
+        }
+
+        .table-row {
+            background: #1e293b;
+            border-left: 4px solid #06b6d4;
+            padding: 14px 18px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            transition: .3s;
+            animation: fade .4s ease;
+        }
+
+        .table-row:hover {
+            background: #273549;
+            transform: translateX(6px);
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .expression {
+            color: #cbd5e1;
+        }
+
+        .answer {
+            color: #22c55e;
+            font-weight: 700;
+        }
+
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        @media (max-width:600px) {
+
+            .container {
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 1.6rem;
+            }
+
+            .input-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            input {
+                width: 100%;
+            }
+
+            .table-row {
+                font-size: 15px;
+                padding: 12px;
+            }
+        }
+
+        @media (max-width:380px) {
+
+            .header h1 {
+                font-size: 1.4rem;
+            }
+
+            .table-row {
+                flex-direction: column;
+                gap: 5px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Multiplication Table</h1>
+            <p>Generate Multiplication Tables Instantly</p>
+        </div>
+
+        <div class="input-group">
+            <input type="number" id="number" placeholder="Enter a number">
+            <button onclick="generateTable()">Generate</button>
+        </div>
+
+        <div class="result" id="result"></div>
+
+        <div class="footer">
+            © 2026 Created by Nabeel Abbas. All Rights Reserved.
+        </div>
+    </div>
+
+    <script>
+        function generateTable() {
+
+            const number = document.getElementById("number").value;
+            const result = document.getElementById("result");
+
+            if (number === "") {
+                result.innerHTML = `
+            <div class="table-row">
+                Please enter a number
+            </div>
+        `;
+                return;
+            }
+
+            let html = "";
+
+            for (let i = 1; i <= 10; i++) {
+
+                html += `
+        <div class="table-row">
+            <span class="expression">
+                ${number} × ${i}
+            </span>
+            <span class="answer">
+                = ${number * i}
+            </span>
+        </div>
+        `;
+            }
+
+            result.innerHTML = html;
+        }
+
+        document.getElementById("number").addEventListener("keypress", function (e) {
+            if (e.key === "Enter") {
+                generateTable();
+            }
+        });
+    </script>
+</body>
+</html>
